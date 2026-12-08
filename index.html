@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="JS do Zero v2 — Curso prático e offline-first de JavaScript moderno (ES6+) com 12 aulas profundas, quizzes por aula, dicionário de comandos e prática no PC." />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Apple iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JS do Zero" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <title>JS do Zero — Estudos Offline v2</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho fixo do app -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-badge" aria-hidden="true">JS</span>
+        <div>
+          <h1 class="app-title">JS do Zero</h1>
+          <p class="app-subtitle" id="header-progresso">0/12 aulas concluídas</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-pill" id="status-conexao" aria-live="polite">Online</span>
+        <button type="button" class="btn-install hidden" id="btn-instalar">Instalar</button>
+      </div>
+    </header>
+
+    <!-- Banner de atualização do Service Worker -->
+    <div class="update-banner hidden" id="update-banner" role="alert">
+      <span>Nova versão disponível!</span>
+      <button type="button" class="btn-update" id="btn-atualizar-sw">Atualizar agora</button>
+    </div>
+
+    <!-- Viewport com 5 telas independentes (cada uma com sua própria rolagem) -->
+    <main class="screens-viewport" id="screens-viewport">
+      <!-- TELA 1: TRILHA -->
+      <section class="screen is-active" id="screen-trilha" data-screen="trilha" aria-label="Trilha de Estudos">
+        <div class="screen-inner" id="conteudo-trilha"></div>
+      </section>
+
+      <!-- TELA 2: AULA -->
+      <section class="screen" id="screen-aula" data-screen="aula" aria-label="Aula Atual">
+        <div class="screen-inner" id="conteudo-aula"></div>
+      </section>
+
+      <!-- TELA 3: QUIZ -->
+      <section class="screen" id="screen-quiz" data-screen="quiz" aria-label="Quiz por Aula">
+        <div class="screen-inner" id="conteudo-quiz"></div>
+      </section>
+
+      <!-- TELA 4: COMANDOS -->
+      <section class="screen" id="screen-comandos" data-screen="comandos" aria-label="Dicionário de Comandos">
+        <div class="screen-inner" id="conteudo-comandos"></div>
+      </section>
+
+      <!-- TELA 5: PRÁTICA NO PC -->
+      <section class="screen" id="screen-pratica" data-screen="pratica" aria-label="Prática no PC">
+        <div class="screen-inner" id="conteudo-pratica"></div>
+      </section>
+    </main>
+
+    <!-- Barra de navegação inferior fixa (mobile-first) -->
+    <nav class="tab-bar" aria-label="Navegação principal">
+      <button type="button" class="tab-btn is-active" data-tab="trilha" aria-current="page">
+        <span class="tab-icon" aria-hidden="true">🗺️</span>
+        <span class="tab-label">Trilha</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="aula">
+        <span class="tab-icon" aria-hidden="true">📘</span>
+        <span class="tab-label">Aula</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="quiz">
+        <span class="tab-icon" aria-hidden="true">✅</span>
+        <span class="tab-label">Quiz</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="comandos">
+        <span class="tab-icon" aria-hidden="true">🔎</span>
+        <span class="tab-label">Comandos</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="pratica">
+        <span class="tab-icon" aria-hidden="true">💻</span>
+        <span class="tab-label">Prática PC</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
