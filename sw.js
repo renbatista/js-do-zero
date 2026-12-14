@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'js-do-zero-v2.0.3';
+const CACHE_VERSION = 'js-do-zero-v2.0.4';
 const APP_SHELL = [
   './',
   './index.html',

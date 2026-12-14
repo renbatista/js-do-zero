@@ -584,7 +584,7 @@ function renderizarTelaPratica() {
 
   container.innerHTML = `
     <h2 class="section-title">Prática no PC</h2>
-    <p class="section-desc">18 desafios só com enunciado para você programar do zero no seu editor (sem solução pronta).</p>
+    <p class="section-desc">18 desafios só com enunciado para você programar do zero no Antigravity, sem solução pronta. Nos exercícios de lógica em arquivo .js, rode pelo Code Runner e ative Run in Terminal quando precisar digitar; nos exercícios de página, abra o HTML no navegador.</p>
     <div class="filter-chips">${chipsHtml}</div>
     ${cardsHtml}
   `;
