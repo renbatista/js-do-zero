@@ -571,6 +571,10 @@ function renderizarTelaPratica() {
         </div>
         <h3 style="margin: 6px 0 8px; font-size: 1rem;">${escaparHtml(ex.titulo)}</h3>
         <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--text);">${escaparHtml(ex.enunciado)}</p>
+        <button type="button" class="btn btn-primary btn-full" data-copiar-enunciado="${ex.id}" style="margin-bottom: 8px;">
+          Copiar enunciado
+        </button>
+        <p class="copia-feedback" data-copia-feedback="${ex.id}" aria-live="polite" style="margin: 0 0 8px; font-size: 0.85rem; min-height: 1em;"></p>
         <button type="button" class="btn ${feita ? 'btn-success' : 'btn-secondary'} btn-full" data-toggle-pratica="${ex.id}">
           ${feita ? '✓ Praticado no PC' : 'Marcar como praticado no PC'}
         </button>
@@ -584,6 +588,77 @@ function renderizarTelaPratica() {
     <div class="filter-chips">${chipsHtml}</div>
     ${cardsHtml}
   `;
+}
+
+// Copia o enunciado com alternativas: a Clipboard API falha em alguns
+// navegadores/contextos (permissão, iframe, app instalado), então caímos
+// para o método antigo de seleção e, em último caso, mostramos o texto
+// selecionado para a pessoa copiar segurando o dedo.
+async function copiarTexto(texto) {
+  if (window.isSecureContext && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch {
+      // Sem permissão de área de transferência: tenta o método antigo.
+    }
+  }
+
+  const area = document.createElement('textarea');
+  area.value = texto;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.top = '0';
+  area.style.left = '0';
+  area.style.fontSize = '16px'; // evita zoom automático no celular
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  area.setSelectionRange(0, texto.length);
+
+  let copiou = false;
+  try {
+    copiou = document.execCommand('copy');
+  } catch {
+    copiou = false;
+  }
+  area.remove();
+  return copiou;
+}
+
+async function copiarEnunciado(praticaId, botao) {
+  const ex = PRATICAS_PC.find((p) => p.id === praticaId);
+  if (!ex) return;
+
+  const texto = `${ex.titulo}\n\n${ex.enunciado}`;
+  const feedback = document.querySelector(`[data-copia-feedback="${praticaId}"]`);
+  const rotuloOriginal = botao.textContent;
+
+  if (await copiarTexto(texto)) {
+    botao.textContent = '✓ Enunciado copiado';
+    if (feedback) feedback.textContent = 'Pronto, é só colar no seu editor.';
+    setTimeout(() => { botao.textContent = rotuloOriginal; }, 2000);
+    return;
+  }
+
+  // Último recurso: texto visível e já selecionado para copiar manualmente.
+  if (feedback) {
+    feedback.innerHTML = '';
+    const aviso = document.createElement('span');
+    aviso.textContent = 'Não deu para copiar automático aqui. Segure o texto abaixo e copie:';
+    const area = document.createElement('textarea');
+    area.value = texto;
+    area.readOnly = true;
+    area.rows = 5;
+    area.style.width = '100%';
+    area.style.marginTop = '6px';
+    area.style.fontSize = '16px';
+    feedback.append(aviso, area);
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, texto.length);
+  }
 }
 
 // ============================================================================
@@ -654,6 +729,12 @@ function configurarEventos() {
     if (btnFiltroPratica) {
       estado.filtroPratica = btnFiltroPratica.dataset.filtroPratica;
       renderizarTelaPratica();
+      return;
+    }
+
+    const btnCopiar = event.target.closest('[data-copiar-enunciado]');
+    if (btnCopiar) {
+      copiarEnunciado(btnCopiar.dataset.copiarEnunciado, btnCopiar);
       return;
     }
 
