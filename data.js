@@ -154,11 +154,8 @@ tentativas -= 1; // 2 (atribuição composta)`
       },
       {
         subtitulo: 'Entrada de dados: o input do JavaScript',
-        texto: 'JavaScript não tem um input() igual ao do Python: o jeito de receber o que a pessoa digita depende de onde o código roda. No navegador (página aberta pelo Live Server ou pelo app), use prompt(), que abre uma caixinha e devolve o texto digitado. No computador, rodando o arquivo .js pelo Code Runner, o código roda no Node e prompt() não existe: use o módulo readline, que lê do terminal. Para conseguir digitar, ative a opção de rodar no terminal nas configurações do Code Runner (Run in Terminal); no painel de saída comum não dá para digitar. Nos dois casos, a entrada sempre chega como texto (string), igual ao input() do Python: para fazer conta, converta com Number(), e lembre que nota com vírgula (7,5) precisa trocar a vírgula por ponto antes, senão vira NaN. A estrutura com async/await do exemplo do Node é uma receita pronta por enquanto: você vai entender o porquê dela na aula de Promises.',
-        codigo: `// NO NAVEGADOR (página HTML): prompt() é o input
-const nome = prompt('Nome do aluno:');
-const nota = Number(prompt('Nota:').replace(',', '.'));
-console.log(nome, nota);
+        texto: 'JavaScript não tem um input() igual ao do Python: o jeito de receber o que a pessoa digita depende de onde o código roda. No seu uso no PC, rodando o arquivo .js pelo Code Runner, o código roda no Node e prompt() não existe: use o módulo readline, que lê do terminal. Para conseguir digitar, ative a opção de rodar no terminal nas configurações do Code Runner (Run in Terminal); no painel de saída comum não dá para digitar. Se o código estiver numa página HTML aberta no navegador, aí sim use prompt(), que abre uma caixinha e devolve o texto digitado. Nos dois casos, a entrada sempre chega como texto (string), igual ao input() do Python: para fazer conta, converta com Number(), e lembre que nota com vírgula (7,5) precisa trocar a vírgula por ponto antes, senão vira NaN. A estrutura com async/await do exemplo do Node é uma receita pronta por enquanto: você vai entender o porquê dela na aula de Promises.',
+        codigo: `// Use só o bloco do ambiente onde você está rodando.
 
 // NO CODE RUNNER (arquivo .js no Node): readline é o input
 // Ative "Run in Terminal" no Code Runner para poder digitar.
@@ -177,7 +174,12 @@ async function main() {
   rl.close();
 }
 
-main();`
+main();
+
+// NO NAVEGADOR (página HTML): prompt() é o input
+const nome = prompt('Nome do aluno:');
+const nota = Number(prompt('Nota:').replace(',', '.'));
+console.log(nome, nota);`
       }
     ],
     pegadinhas: [
